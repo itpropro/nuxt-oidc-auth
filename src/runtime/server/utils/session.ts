@@ -204,7 +204,8 @@ export const sessionHooks = createHooks<SessionHooks>()
 export const logoutHooks = createHooks<LogoutHooks>()
 
 /**
- * Set a user session. Sessions with a token record keep `accessToken` and `idToken` out of the
+ * Set a user session. Merges `data` into the stored session, and an array in `data` replaces the
+ * stored array. Sessions with a token record keep `accessToken` and `idToken` out of the
  * cookie, since `getUserSession` reads them from the record. Sessions whose token record holds the
  * userinfo keep `userInfo` unchanged.
  * @param event
