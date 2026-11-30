@@ -100,6 +100,23 @@ for (const provider of providerConfigs) {
         await expect(page.locator('div[name="currentProvider"]')).toHaveText(provider.name)
         await expect(page.locator('div[name="userName"]')).toHaveText('Kilgore Trout')
 
+        // The fixture's fetch hook counts its calls. Server code gets the hook changes through
+        // fetchUserSession. The route then updates the session, and the next read counts one
+        // call again because the update didn't store the hook's claim.
+        const readSession = async (path: string): Promise<unknown> => {
+          const response = await page.request.get(`${appOrigin}${path}`)
+          expect(response.ok()).toBe(true)
+          return await response.json()
+        }
+        const hookedSession = { provider: provider.name, claims: { fetchHookCalls: 1 } }
+        await expect(readSession('/api/test/session-fetch-hook')).resolves.toMatchObject(
+          hookedSession,
+        )
+        await expect(readSession('/api/test/session-fetch-hook')).resolves.toMatchObject(
+          hookedSession,
+        )
+        await expect(readSession('/api/_auth/session')).resolves.toMatchObject(hookedSession)
+
         if (provider.capabilities.refresh) {
           const response = await page.request.post(`${appOrigin}/api/_auth/refresh`)
           expect(response.ok()).toBe(true)
