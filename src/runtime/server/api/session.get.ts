@@ -1,12 +1,10 @@
 import { defineEventHandler, isError } from 'h3'
 
-import { getUserSession, sessionHooks } from '../utils/session'
+import { fetchUserSession } from '../utils/session'
 
 export default defineEventHandler(async (event) => {
   try {
-    const session = await getUserSession(event)
-    await sessionHooks.callHookParallel('fetch', session, event)
-    return session
+    return await fetchUserSession(event)
   } catch (error) {
     if (isError(error) && error.statusCode === 401) {
       return {}

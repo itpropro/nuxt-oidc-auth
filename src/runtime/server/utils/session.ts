@@ -97,7 +97,7 @@ export interface SessionBehaviorOptions {
 
 export interface SessionHooks {
   /**
-   * Called when fetching the session from the API
+   * Called when the session API or `fetchUserSession` reads the session
    */
   fetch: (session: UserSession, event: H3Event) => void | Promise<void>
   /**
@@ -766,6 +766,28 @@ export async function getUserSession(
     }
   }
   return userSession
+}
+
+/**
+ * Get the user session like `getUserSession`, with the changes of the `fetch` hooks, as
+ * `useOidcAuth` gets it. The hooks change a copy and leave the stored session unchanged. Read the
+ * session with `getUserSession` before you update it, since passing this result to
+ * `setUserSession` stores the hook changes.
+ */
+export async function fetchUserSession(
+  event: H3Event,
+  options: SessionBehaviorOptions = {},
+): Promise<UserSession> {
+  const userSession: UserSession | undefined = await getUserSession(event, options)
+  // With errorBehavior 'redirect', getUserSession answers an invalid session with a redirect and
+  // returns nothing, although its type keeps the legacy non-returning contract.
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- The redirect path returns undefined at runtime.
+  if (userSession === undefined) {
+    return userSession
+  }
+  const fetchedSession = structuredClone(userSession)
+  await sessionHooks.callHookParallel('fetch', fetchedSession, event)
+  return fetchedSession
 }
 
 export async function hasValidUserSession(event: H3Event): Promise<boolean> {
