@@ -204,10 +204,10 @@ export const sessionHooks = createHooks<SessionHooks>()
 export const logoutHooks = createHooks<LogoutHooks>()
 
 /**
- * Set a user session. Merges `data` into the stored session, and an array in `data` replaces the
- * stored array. Sessions with a token record keep `accessToken` and `idToken` out of the
- * cookie, since `getUserSession` reads them from the record. Sessions whose token record holds the
- * userinfo keep `userInfo` unchanged.
+ * Set a user session by merging `data` into the stored session, including nested objects. An array
+ * in `data` replaces the stored array. Sessions with a token record keep `accessToken` and
+ * `idToken` out of the cookie, since `getUserSession` reads them from the record. Sessions whose
+ * token record holds the userinfo keep `userInfo` unchanged.
  * @param event
  * @param data User session data, please only store public information since it can be decoded with API calls
  */
