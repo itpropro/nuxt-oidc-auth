@@ -309,6 +309,31 @@ describe('token-derived session replacement', () => {
       }),
     )
   })
+
+  it('keeps arrays when a request stores the session it read', async () => {
+    const harness = new HandlerHarness({ runtimeConfig: createRuntimeConfig() })
+    harness.cookieJar.seedSession('nuxt-oidc-auth', {
+      provider: 'oidc',
+      canRefresh: false,
+      expireAt: Math.trunc(Date.now() / 1000) + 3600,
+      claims: { groups: ['staff', 'editors'] },
+    })
+    const request = harness.createEvent({ path: '/api/custom-session' })
+    const { getUserSession, setUserSession } =
+      await import('../../src/runtime/server/utils/session')
+
+    const session = await getUserSession(request.event)
+    await setUserSession(request.event, { ...session, updatedAt: 1 })
+    await setUserSession(request.event, {
+      ...session,
+      claims: { ...session.claims, groups: ['staff'] },
+    })
+    request.commitResponseCookies()
+
+    expect(harness.inspectSession('nuxt-oidc-auth')?.data['claims']).toStrictEqual({
+      groups: ['staff'],
+    })
+  })
 })
 
 describe('session rotation after authentication', () => {

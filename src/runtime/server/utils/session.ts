@@ -1,4 +1,4 @@
-import { defu } from 'defu'
+import { createDefu, defu } from 'defu'
 import type { H3Error, H3Event, SessionConfig, SessionManager } from 'h3'
 import {
   createError,
@@ -77,6 +77,15 @@ const EXPOSED_TOKEN_FIELDS = [
   'accessToken',
   'idToken',
 ] as const satisfies readonly (keyof UserSession)[]
+// Arrays in session updates replace the stored ones. defu appends arrays, so passing the current
+// session back to setUserSession would repeat their values with every update.
+const mergeUserSession = createDefu((object, key, value) => {
+  if (!Array.isArray(value)) {
+    return false
+  }
+  object[key] = value
+  return true
+})
 // Session data whose userInfo getUserSession read from the token record
 const sessionsWithStoredUserInfo = new WeakSet<UserSession>()
 let sessionConfig: (Pick<SessionConfig, 'name' | 'password'> & AuthSessionConfig) | undefined
@@ -195,15 +204,16 @@ export const sessionHooks = createHooks<SessionHooks>()
 export const logoutHooks = createHooks<LogoutHooks>()
 
 /**
- * Set a user session. Sessions with a token record keep `accessToken` and `idToken` out of the
- * cookie, since `getUserSession` reads them from the record. Sessions whose token record holds the
- * userinfo keep `userInfo` unchanged.
+ * Set a user session by merging `data` into the stored session, including nested objects. An array
+ * in `data` replaces the stored array. Sessions with a token record keep `accessToken` and
+ * `idToken` out of the cookie, since `getUserSession` reads them from the record. Sessions whose
+ * token record holds the userinfo keep `userInfo` unchanged.
  * @param event
  * @param data User session data, please only store public information since it can be decoded with API calls
  */
 export async function setUserSession(event: H3Event, data: UserSession): Promise<UserSession> {
   const session = await useUserSession(event)
-  const update = defu(data, session.data)
+  const update = mergeUserSession(data, session.data)
   const sealsTokens = EXPOSED_TOKEN_FIELDS.some((field) => update[field] !== undefined)
   await updateSessionCookie(session, update, [
     ...(sealsTokens && (await readsTokensFromRecord(session, update)) ? EXPOSED_TOKEN_FIELDS : []),
