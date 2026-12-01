@@ -769,9 +769,10 @@ export async function getUserSession(
 }
 
 /**
- * Get the user session like `getUserSession`, changed by the `fetch` hooks the same way as the
- * session that `useOidcAuth` gets. The hooks change a copy, so `setUserSession` never stores what
- * they set. Use `getUserSession` to read the session for an update.
+ * Get the user session like `getUserSession`, with the changes of the `fetch` hooks, as
+ * `useOidcAuth` gets it. The hooks change a copy and leave the stored session unchanged. Read the
+ * session with `getUserSession` before you update it, since passing this result to
+ * `setUserSession` stores the hook changes.
  */
 export async function fetchUserSession(
   event: H3Event,
