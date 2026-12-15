@@ -3,7 +3,8 @@ import type * as Undici from 'undici'
 
 export async function getUndiciModule(): Promise<typeof Undici | null> {
   try {
-    const undici = await import('undici')
+    // Select the installed package on Bun, where the bare specifier resolves to a built-in.
+    const undici = await import('undici/index.js')
     return undici
   } catch {
     console.warn("Optional dependency 'undici' is not installed.")
