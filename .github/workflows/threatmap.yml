@@ -1,0 +1,51 @@
+name: Threat model
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '27 6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: threatmap-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  review:
+    name: Threatmap review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+      HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.HEAD }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Install Threatmap 0.6.1
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 2 https://github.com/Visorian/threatmap/releases/download/v0.6.1/threatmap-ci-x86_64-linux -o threatmap
+          echo 'a6c9b576aef01c1bbcf2bb3a547643a945e1d74c2d1a32526fcf0a2164fea3da  threatmap' | sha256sum --check
+          chmod +x threatmap
+
+      - name: Review draft decisions and deadlines
+        continue-on-error: true
+        run: '"$RUNNER_TEMP/threatmap" model --repo . >> "$GITHUB_STEP_SUMMARY"'
+
+      - name: Show interface differences between the branch tips
+        if: github.event_name != 'schedule'
+        run: '"$RUNNER_TEMP/threatmap" diff --repo . --base "$BASE" --head "$HEAD" >> "$GITHUB_STEP_SUMMARY"'
+
+      - name: Review affected decisions and check for new findings
+        if: github.event_name != 'schedule'
+        run: '"$RUNNER_TEMP/threatmap" impact --repo . --base "$BASE" --head "$HEAD" --fail-on-new >> "$GITHUB_STEP_SUMMARY"'
