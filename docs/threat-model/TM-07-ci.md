@@ -61,7 +61,7 @@ TM-07-C2: CI installs with `--frozen-lockfile`. The workspace includes the playg
 
 TM-07-C3: Renovate groups minor and patch npm updates separately from workflow pins. It requires dashboard approval for npm majors and sets a seven-day minimum age with exceptions. Dependabot groups security updates for npm and GitHub Actions.
 
-TM-07-C4: The Threatmap job verifies the CLI checksum before execution. I keep independent review of the workflow, owner list and model separate from the job result. A PR can change its own workflow.
+TM-07-C4: The Threatmap job verifies the CLI checksum before execution. A PR can change its own workflow, so I review changes to the workflow and model even when the job passes.
 
 TM-07-V1: Compare the Actions jobs on a fork, a dependency update and a same-repository PR. Check the provider rows that ran and the skipped steps. Inspect grouped version changes against the lockfile and compare workflow pins to the intended action revisions.
 
