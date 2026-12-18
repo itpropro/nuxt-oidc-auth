@@ -1,0 +1,11 @@
+# Request review for changes to the implementation, its tests and the model.
+/src/ @itpropro
+/test/ @itpropro
+/client/ @itpropro
+/package.json @itpropro
+/.github/ @itpropro
+/.threatmap*.toml @itpropro
+/docs/threat-model/ @itpropro
+/pnpm-workspace.yaml @itpropro
+/secretspec.toml @itpropro
+/scripts/release.ts @itpropro

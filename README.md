@@ -49,6 +49,10 @@ export default defineNuxtConfig({
 })
 ```
 
+## Threat model
+
+I keep the [security decisions and their tests](docs/threat-model/README.md) with the code. If you change a boundary, please include the reason and the test that covers it in your pull request.
+
 ## ⚠️ Disclaimer
 
 This module is still in development, feedback and contributions are welcome! Use at your own risk.
