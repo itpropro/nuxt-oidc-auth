@@ -6,6 +6,8 @@ I use these decisions when I change how the module signs users in, keeps them si
 
 The module authenticates the user. Your Nuxt app decides what that user can do. Check permissions in your server handlers even if you use the route middleware. You also choose the providers, register the callback URLs and manage the deployment secrets and Nitro storage.
 
+Please report security problems privately as described in [the security policy](../../SECURITY.md).
+
 ## Assets
 
 - A login in progress has a provider callback URI, state, a PKCE verifier and, for some flows, a nonce. The authorization code belongs to that login.
@@ -31,7 +33,7 @@ When you change a flow or its tests, update the affected claims and mappings or 
 
 The daily Threatmap report lists open decisions and deadlines. Model gaps are advisory while the decisions are in draft. On pull requests it uses the target branch’s model to identify affected decisions. A new required finding fails the job. A change to a mapped file can still need review when the job passes.
 
-I keep a decision in draft until someone else has checked it. Confirm the owner, impact, likelihood, remaining risk and dates before marking it reviewed. I cite standards to identify the relevant requirements. Report suspected security issues to me privately first. Keep diagnostic details out of public issues and PRs.
+I keep a decision in draft until someone else has checked it. Confirm the owner, impact, likelihood, remaining risk and dates before marking it reviewed. I cite standards to identify the relevant requirements.
 
 <!-- threatmap:start -->
 

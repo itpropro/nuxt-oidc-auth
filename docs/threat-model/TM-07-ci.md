@@ -75,7 +75,7 @@ Residual risk: TBD
 
 ## Mappings
 
-Code: `.github/**`, `renovate.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `secretspec.toml`, `eslint.config.js`, `oxfmt.config.ts`, `oxlint.config.ts`, `docs/nuxt.config.ts`, `docs/content.config.ts`, `docs/staticwebapp.config.json`, `docs/package.json`, `docs/.npmrc`, `docs/app/**`, `docs/tsconfig.json`, `docs/eslint.config.mjs`, `docs/content/99.contributing.md`, `docs/content/1.getting-started/1.index.md`, `package.json`, `client/package.json`, `playground/package.json`
+Code: `.github/**`, `SECURITY.md`, `renovate.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `secretspec.toml`, `eslint.config.js`, `oxfmt.config.ts`, `oxlint.config.ts`, `docs/nuxt.config.ts`, `docs/content.config.ts`, `docs/staticwebapp.config.json`, `docs/package.json`, `docs/.npmrc`, `docs/app/**`, `docs/tsconfig.json`, `docs/eslint.config.mjs`, `docs/content/99.contributing.md`, `docs/content/1.getting-started/1.index.md`, `package.json`, `client/package.json`, `playground/package.json`
 
 Tests: `test/setup/**`, `test/vitest.config.ts`, `playwright.config.ts`, `docs/test/**`, `docs/playwright.config.ts`, `test/e2e/providers/**`, `test/fixtures/providers.ts`, `test/fixtures/keycloak/**`, `test/fixtures/dex/**`
 
