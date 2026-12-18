@@ -71,6 +71,8 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
+      // Each social preview starts Chrome. Bound parallel launches on GitHub runners.
+      concurrency: 2,
       crawlLinks: true,
       routes: ['/', '/provider/logto', '/sitemap.xml'],
       failOnError: true,
