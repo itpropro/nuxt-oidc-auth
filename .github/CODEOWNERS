@@ -1,11 +1,17 @@
-# Request review for changes to the implementation, its tests and the model.
+# Review changes to the implementation, tests, build inputs and threat model.
 /src/ @itpropro
 /test/ @itpropro
-/client/ @itpropro
-/package.json @itpropro
+/scripts/ @itpropro
+/docs/ @itpropro
+/README.md @itpropro
 /.github/ @itpropro
 /.threatmap*.toml @itpropro
-/docs/threat-model/ @itpropro
+/*.config.* @itpropro
+/package.json @itpropro
+/tsconfig.json @itpropro
+/renovate.json @itpropro
+/client/ @itpropro
+/playground/ @itpropro
+/pnpm-lock.yaml @itpropro
 /pnpm-workspace.yaml @itpropro
 /secretspec.toml @itpropro
-/scripts/release.ts @itpropro

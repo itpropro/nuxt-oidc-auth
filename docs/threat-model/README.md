@@ -29,7 +29,7 @@ I run `pnpm test` for unit and functional tests and `pnpm exec playwright test -
 
 When you change a flow or its tests, update the affected claims and mappings or explain in the PR why they still hold. Run `threatmap model --repo . --sync` after edits and commit the diagrams and index. Check `threatmap model --repo . --json` for gaps.
 
-The Threatmap job lists draft decisions and review deadlines. On pull requests it uses the target branch’s model to identify affected decisions. A new required finding fails the job. A change to a mapped file can still need review when the job passes.
+The daily Threatmap report lists open decisions and deadlines. Model gaps are advisory while the decisions are in draft. On pull requests it uses the target branch’s model to identify affected decisions. A new required finding fails the job. A change to a mapped file can still need review when the job passes.
 
 I keep a decision in draft until someone else has checked it. Confirm the owner, impact, likelihood, remaining risk and dates before marking it reviewed. I cite standards to identify the relevant requirements. Report suspected security issues to me privately first. Keep diagnostic details out of public issues and PRs.
 

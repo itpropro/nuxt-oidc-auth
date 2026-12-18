@@ -24,7 +24,7 @@ Zones: Contributor branches, GitHub Actions, package registry, secret store, pro
 | --------------- | ---------------- | -------------------------------- | ----------------------------------------- |
 | Dependency bots | GitHub           | Update PRs                       | Renovate and Dependabot configuration     |
 | GitHub          | CI               | PR or main revision              | Read-only checkout for tests              |
-| GitHub          | Threatmap review | Proposed files and target policy | Read-only access to repository contents   |
+| GitHub          | Threatmap review | Proposed files and target model  | Read-only access to repository contents   |
 | npm             | CI               | Frozen pnpm install              | Workspace policy and lockfile             |
 | GitHub          | Provider job     | Selected PR, tag or manual run   | Provider job conditions                   |
 | Provider job    | Secret store     | SecretSpec provider profile      | Service account for configured tests      |
@@ -105,7 +105,7 @@ flowchart LR
     n2["CI"]
     n1 -->|"PR or main revision"| n2
     n3["Threatmap review"]
-    n1 -->|"Proposed files and target policy"| n3
+    n1 -->|"Proposed files and target model"| n3
     n4["npm"]
     n4 -->|"Frozen pnpm install"| n2
     n5["Provider job"]

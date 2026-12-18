@@ -42,7 +42,7 @@ jobs:
         continue-on-error: true
         run: '"$RUNNER_TEMP/threatmap" model --repo . >> "$GITHUB_STEP_SUMMARY"'
 
-      - name: Show interface changes
+      - name: Show interface differences between the branch tips
         if: github.event_name != 'schedule'
         run: '"$RUNNER_TEMP/threatmap" diff --repo . --base "$BASE" --head "$HEAD" >> "$GITHUB_STEP_SUMMARY"'
 
