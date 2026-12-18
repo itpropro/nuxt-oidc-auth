@@ -34,7 +34,7 @@ useSeoMeta({
   ogDescription: page.description,
 })
 
-defineOgImage('NuxtOidcAuth', {
+defineOgImage('DocsArticle', {
   title: page.title,
   description: page.description,
 })
