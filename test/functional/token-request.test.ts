@@ -263,7 +263,7 @@ describe('token request transport encoding', () => {
   it('redacts mixed-case JSON Unicode escapes', async () => {
     const { formatTokenRequestError } = await import('../../src/runtime/server/utils/oidc')
     const message = formatTokenRequestError(
-      { data: { error: 'invalid_client', error_description: '\\uD800' } },
+      { data: { error: 'invalid_client', error_description: String.raw`\uD800` } },
       '\uD800',
     )
 

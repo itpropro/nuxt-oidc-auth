@@ -132,6 +132,7 @@ export {}
     // Server (nitro) plugins
     addPlugin(resolve('./runtime/plugins/session.server'))
     if (options.provideDefaultSecrets === true) {
+      // oxlint-disable-next-line typescript/no-deprecated -- addNitroPlugin requires @nuxt/kit >=4.7; keep compatibility with Nuxt >=3.9.
       addServerPlugin(resolve('./runtime/plugins/provideDefaults'))
     }
 
@@ -236,6 +237,7 @@ export {}
         },
       })
 
+      // oxlint-disable-next-line typescript/no-deprecated -- addNitroPlugin requires @nuxt/kit >=4.7; keep compatibility with Nuxt >=3.9.
       addServerPlugin(resolve('./runtime/server/plugins/devModeKeys'))
 
       addServerHandler({

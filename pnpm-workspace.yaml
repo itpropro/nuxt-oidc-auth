@@ -9,8 +9,8 @@ overrides:
   '@nuxt/devtools': 3.4.0
   '@nuxt/devtools-kit': 3.4.0
   '@nuxt/devtools-ui-kit': 3.4.0
-  '@nuxt/kit': 4.5.2
-  '@nuxt/schema': 4.5.2
+  '@nuxt/kit': 4.7.1
+  '@nuxt/schema': 4.7.1
   '@vue/compiler-core': 3.5.41
   '@vue/compiler-dom': 3.5.41
   '@vue/compiler-sfc': 3.5.41
@@ -19,7 +19,7 @@ overrides:
   fast-uri: ^4.1.2
   form-data: ^4.0.6
   nanoid: ^6.0.1
-  nuxt: 4.5.2
+  nuxt: 4.7.1
   'picomatch@<2.3.2': ^2.3.2
   'picomatch@>=4.0.0 <4.0.4': ^4.0.5
   postcss: ^8.5.26
@@ -34,6 +34,7 @@ overrides:
 minimumReleaseAgeExclude:
   - concurrently@10.0.5
   - jose@6.2.9
+  - '@visorian/code-standards@0.10.0'
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true

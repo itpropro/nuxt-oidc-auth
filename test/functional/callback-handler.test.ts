@@ -157,7 +157,7 @@ describe('callback handler redirects', () => {
     },
     {
       name: 'rejects a backslash redirect path',
-      sessionCallbackRedirectUrl: '/\\attacker.example/path',
+      sessionCallbackRedirectUrl: String.raw`/\attacker.example/path`,
       expectedRedirectUrl: '/',
     },
     {
