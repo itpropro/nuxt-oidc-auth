@@ -84,7 +84,7 @@ export function printConfigurationStatus(): void {
     } else if (config?.mode === 'excluded') {
       statusText = 'excluded'
     } else if (result.missingVars.length > 0) {
-      statusText = `missing: ${result.missingVars.map((value) => value.replace('NUXT_OIDC_PROVIDERS_', '').replace(UNDERSCORE_RE, ' ')).join(', ')}`
+      statusText = `missing: ${result.missingVars.map((value) => value.replace('NUXT_OIDC_PROVIDERS_', '').replaceAll(UNDERSCORE_RE, ' ')).join(', ')}`
     }
 
     console.warn(

@@ -71,8 +71,6 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      crawlLinks: true,
-      routes: ['/', '/provider/logto', '/sitemap.xml'],
       failOnError: true,
     },
   },
@@ -113,6 +111,11 @@ export default defineNuxtConfig({
 
   ogImage: {
     zeroRuntime: true,
+  },
+
+  prerender: {
+    crawlLinks: true,
+    routes: ['/', '/provider/logto', '/sitemap.xml'],
   },
 
   scripts: {
