@@ -28,6 +28,14 @@ import type {
 const { resolve } = createResolver(import.meta.url)
 const providerPresets = { ...providerExports }
 
+type TypeReference = { path?: string; types?: string }
+
+interface PrepareTypesOptions {
+  references: TypeReference[]
+  nodeReferences?: TypeReference[]
+  sharedReferences?: TypeReference[]
+}
+
 const DEFAULTS: ModuleOptions = {
   enabled: true,
   session: {
@@ -106,9 +114,16 @@ export {}
 `,
     })
 
-    nuxt.hook('prepare:types', ({ nodeReferences, sharedReferences }) => {
-      sharedReferences.push({ path: schemaTemplate.dst })
-      nodeReferences.push({ path: schemaTemplate.dst })
+    nuxt.hook('prepare:types', (options: PrepareTypesOptions) => {
+      if (options.sharedReferences) {
+        options.sharedReferences.push({ path: schemaTemplate.dst })
+      }
+      if (options.nodeReferences) {
+        options.nodeReferences.push({ path: schemaTemplate.dst })
+      }
+      if (!options.sharedReferences && !options.nodeReferences) {
+        options.references.push({ path: schemaTemplate.dst })
+      }
     })
 
     nuxt.hook('nitro:prepare:types', ({ references }) => {

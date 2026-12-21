@@ -5,8 +5,29 @@ import type { NuxtApp } from '@nuxt/schema'
 import { describe, expect, it } from 'vitest'
 
 const NOOP_MIDDLEWARE_PATH = /runtime\/middleware\/noop$/u
+const SCHEMA_TYPE_PATH = /nuxt-oidc-auth-schema\.d\.ts$/u
 
 const fixtureDir = fileURLToPath(new URL('../fixtures/oidcApp', import.meta.url))
+
+type TypeReference = { path?: string; types?: string }
+
+type PrepareTypesPayload = {
+  references: TypeReference[]
+  nodeReferences?: TypeReference[]
+  sharedReferences?: TypeReference[]
+}
+
+type PrepareTypesHook = (payload: PrepareTypesPayload) => unknown
+
+function getModulePrepareTypesHook(nuxt: object): PrepareTypesHook {
+  const hooks =
+    (nuxt as { hooks?: { _hooks?: Record<string, PrepareTypesHook[]> } }).hooks?._hooks?.[
+      'prepare:types'
+    ] ?? []
+  const hook = hooks.find((candidate) => candidate.toString().includes('schemaTemplate'))
+  expect(hook).toBeDefined()
+  return hook as PrepareTypesHook
+}
 
 describe('module setup', () => {
   it('publishes only the middleware redirect flag to the browser', async () => {
@@ -50,6 +71,38 @@ describe('module setup', () => {
       await nuxt.callHook('app:resolve', app)
       const middleware = app.middleware.find(({ name }) => name === 'oidc-auth')
       expect(middleware?.path).toMatch(NOOP_MIDDLEWARE_PATH)
+    } finally {
+      await nuxt.close()
+    }
+  })
+
+  it('registers the schema type template for Nuxt 3 prepare:types payloads', async () => {
+    const nuxt = await loadNuxt({ cwd: fixtureDir, dev: false })
+    try {
+      const references: TypeReference[] = []
+      await getModulePrepareTypesHook(nuxt)({ references })
+      expect(references).toContainEqual({ path: expect.stringMatching(SCHEMA_TYPE_PATH) })
+    } finally {
+      await nuxt.close()
+    }
+  })
+
+  it('registers the schema type template in shared and node references for Nuxt 4 payloads', async () => {
+    const nuxt = await loadNuxt({ cwd: fixtureDir, dev: false })
+    try {
+      const payload: Required<PrepareTypesPayload> = {
+        references: [],
+        nodeReferences: [],
+        sharedReferences: [],
+      }
+      await getModulePrepareTypesHook(nuxt)(payload)
+      expect(payload.sharedReferences).toContainEqual({
+        path: expect.stringMatching(SCHEMA_TYPE_PATH),
+      })
+      expect(payload.nodeReferences).toContainEqual({
+        path: expect.stringMatching(SCHEMA_TYPE_PATH),
+      })
+      expect(payload.references).toStrictEqual([])
     } finally {
       await nuxt.close()
     }
