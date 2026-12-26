@@ -6,31 +6,31 @@ packages:
   - client
   - docs
 overrides:
-  '@nuxt/devtools': 3.4.0
-  '@nuxt/devtools-kit': 3.4.0
-  '@nuxt/devtools-ui-kit': 3.4.0
+  '@nuxt/devtools': 3.4.4
+  '@nuxt/devtools-kit': 3.4.4
+  '@nuxt/devtools-ui-kit': 3.4.4
   '@nuxt/kit': 4.7.1
   '@nuxt/schema': 4.7.1
-  '@vue/compiler-core': 3.5.41
-  '@vue/compiler-dom': 3.5.41
-  '@vue/compiler-sfc': 3.5.41
-  '@vitejs/plugin-vue': 6.0.8
+  '@vue/compiler-core': 3.5.48
+  '@vue/compiler-dom': 3.5.48
+  '@vue/compiler-sfc': 3.5.48
+  '@vitejs/plugin-vue': 6.1.2
   chokidar: ^5.0.0
-  fast-uri: ^4.1.2
-  form-data: ^4.0.6
-  nanoid: ^6.0.1
+  fast-uri: ^4.2.4
+  form-data: ^4.0.7
+  nanoid: ^6.0.2
   nuxt: 4.7.1
   'picomatch@<2.3.2': ^2.3.2
-  'picomatch@>=4.0.0 <4.0.4': ^4.0.5
-  postcss: ^8.5.26
-  rollup: 4.62.4
-  semver: ^7.8.5
-  sharp: 0.35.3
-  shell-quote: ^1.10.0
-  tar: ^7.5.22
+  'picomatch@>=4.0.0 <4.0.4': ^4.0.7
+  postcss: ^8.5.35
+  rollup: 4.71.1
+  semver: ^7.8.6
+  sharp: 0.35.6
+  shell-quote: ^1.12.0
+  tar: ^7.5.24
   typescript: 6.0.3
-  vite: ^8.2.1
-  vue: 3.5.41
+  vite: ^8.4.4
+  vue: 3.5.48
 minimumReleaseAgeExclude:
   - concurrently@10.0.5
   - jose@6.2.9
