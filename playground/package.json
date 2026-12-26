@@ -10,14 +10,14 @@
   },
   "dependencies": {
     "nuxt": "^4.7.1",
-    "vue": "^3.5.41"
+    "vue": "^3.5.48"
   },
   "devDependencies": {
-    "@azure/storage-blob": "^12.33.0",
+    "@azure/storage-blob": "^12.34.0",
     "@iconify-json/majesticons": "^1.2.5",
-    "@iconify-json/simple-icons": "^1.2.93",
-    "@nuxtjs/color-mode": "^4.0.1",
-    "@unocss/nuxt": "^66.7.5",
+    "@iconify-json/simple-icons": "^1.2.107",
+    "@nuxtjs/color-mode": "^4.2.0",
+    "@unocss/nuxt": "^66.14.0",
     "nuxt-oidc-auth": "latest"
   }
 }
